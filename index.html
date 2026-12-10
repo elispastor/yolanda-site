@@ -1,13 +1,242 @@
-// ===== MENÚ HAMBURGUESA =====
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yolanda Méndez – Vende por Ti</title>
+<meta name="description" content="Yolanda Méndez, adulta mayor de 66 años en La Cumaca, Valencia, te ayuda a vender tus artículos sin regateo. Solo pagas 10% cuando se venda. Apoyas el comedor social de los mayores." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', system-ui, -apple-system, sans-serif; background: #FDF6EC; color: #3E2C23; line-height: 1.6; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+:root { --terracota: #C96F4A; --mostaza: #E0A84E; --crema: #FDF6EC; --oliva: #7A8B5A; --wa: #25D366; --texto: #3E2C23; --sombra: 0 6px 20px rgba(62,44,35,0.12); --radio: 16px; }
+
+/* HEADER */
+.header { position: sticky; top: 0; z-index: 100; background: var(--crema); box-shadow: 0 2px 10px rgba(62,44,35,0.08); }
+.header-top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; }
+.logo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--mostaza); }
+.header-text h1 { font-size: 1.1rem; color: var(--terracota); font-weight: 800; }
+.header-text p { font-size: 0.8rem; color: var(--oliva); }
+.hamburger { margin-left: auto; background: none; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 8px; }
+.hamburger span { width: 28px; height: 3px; background: var(--terracota); border-radius: 3px; transition: 0.3s; }
+.hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.nav { display: none; flex-direction: column; background: var(--crema); padding: 0 16px 16px; border-top: 1px solid rgba(201,111,74,0.15); }
+.nav.open { display: flex; }
+.nav a { padding: 12px 8px; font-weight: 700; color: var(--texto); border-bottom: 1px solid rgba(201,111,74,0.1); }
+.nav a:hover { color: var(--terracota); }
+.nav-wa { background: var(--wa); color: #fff !important; border-radius: var(--radio); text-align: center; margin-top: 8px; border-bottom: none !important; }
+@media (min-width: 768px) {
+  .hamburger { display: none; }
+  .nav { display: flex !important; flex-direction: row; justify-content: center; gap: 24px; padding: 12px 16px; }
+  .nav a { border-bottom: none; padding: 8px 12px; border-radius: 8px; }
+  .nav a:hover { background: rgba(201,111,74,0.1); }
+  .nav-wa { padding: 8px 20px; margin-top: 0; }
+}
+
+/* PORTADA */
+.portada { position: relative; overflow: hidden; }
+.portada-img { width: 100%; height: 60vh; min-height: 380px; object-fit: cover; object-position: center top; }
+.portada-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(62,44,35,0.85) 0%, rgba(62,44,35,0.3) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 20px; text-align: center; color: #fff; }
+.portada-overlay h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+.portada-overlay p { font-size: 0.95rem; margin-bottom: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.badge { display: inline-block; margin-top: 14px; font-size: 0.8rem; background: rgba(255,255,255,0.18); padding: 6px 14px; border-radius: 20px; }
+@media (min-width: 768px) { .portada-img { height: 70vh; } .portada-overlay h2 { font-size: 2.2rem; } .portada-overlay p { font-size: 1.1rem; } }
+
+.btn-wa { display: inline-block; background: var(--wa); color: #fff; padding: 14px 24px; border-radius: var(--radio); font-weight: 800; font-size: 1rem; box-shadow: var(--sombra); transition: transform 0.2s, box-shadow 0.2s; }
+.btn-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37,211,102,0.35); }
+
+section { padding: 48px 20px; }
+section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; margin-bottom: 24px; font-weight: 800; }
+@media (min-width: 768px) { section h2 { font-size: 2rem; } }
+
+/* COMO FUNCIONA */
+.pasos { display: grid; gap: 20px; max-width: 1000px; margin: 0 auto; }
+@media (min-width: 768px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+.paso { background: #fff; border-radius: var(--radio); padding: 24px; box-shadow: var(--sombra); text-align: center; border-top: 4px solid var(--mostaza); }
+.paso-icono { font-size: 2.4rem; margin-bottom: 10px; }
+.paso h3 { color: var(--terracota); font-size: 1.1rem; margin-bottom: 8px; }
+.paso p { font-size: 0.95rem; }
+
+/* CARRUSEL */
+.galeria { background: #fff; }
+.galeria h2 { text-align: center; color: var(--terracota); margin-bottom: 10px; font-size: 1.1rem; }
+.carrusel-contenedor { position: relative; width: 100%; max-width: 900px; margin: 0 auto; overflow: hidden; border-radius: 10px; background: #000; }
+.carrusel { display: flex; transition: transform 0.5s ease-in-out; }
+.carrusel img { width: 100%; flex-shrink: 0; height: 260px; object-fit: cover; }
+@media (min-width: 768px) { .carrusel img { height: 420px; } }
+.carrusel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 10px; cursor: pointer; font-size: 1.2rem; z-index: 10; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.carrusel-btn:hover { background: var(--terracota); }
+.prev { left: 10px; } .next { right: 10px; }
+.indicadores { display: flex; justify-content: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.indicadores button { width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(201,111,74,0.3); cursor: pointer; transition: 0.3s; }
+.indicadores button.activo { background: var(--terracota); transform: scale(1.3); }
+.nota-carrusel { text-align: center; margin-top: 16px; font-size: 0.9rem; }
+.nota-carrusel a { color: var(--wa); font-weight: 800; }
+
+/* PROPOSITO */
+.proposito { background: linear-gradient(135deg, var(--terracota), var(--mostaza)); color: #fff; text-align: center; }
+.proposito h2 { color: #fff; }
+.proposito p { max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+.corazon { font-size: 3rem; margin-top: 16px; animation: latido 1.6s infinite; }
+@keyframes latido { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+/* FRASE */
+.frase { background: var(--crema); text-align: center; max-width: 800px; margin: 0 auto; }
+.frase blockquote { font-size: 1.15rem; font-style: italic; color: var(--texto); border-left: 4px solid var(--mostaza); padding-left: 16px; text-align: left; margin-bottom: 16px; }
+.firma { font-weight: 800; color: var(--terracota); }
+
+/* TARJETA */
+.tarjeta-seccion { text-align: center; background: #fff; }
+.tarjeta-seccion p { max-width: 600px; margin: 0 auto 20px; }
+.btn-compartir { background: var(--terracota); color: #fff; border: none; padding: 14px 24px; border-radius: var(--radio); font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: var(--sombra); transition: 0.2s; }
+.btn-compartir:hover { background: #b45f3d; transform: translateY(-2px); }
+
+/* MODAL */
+.modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(62,44,35,0.7); padding: 20px; align-items: center; justify-content: center; }
+.modal.open { display: flex; }
+.modal-contenido { background: var(--crema); border-radius: var(--radio); padding: 24px; max-width: 420px; width: 100%; position: relative; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.modal-cerrar { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--terracota); }
+.tarjeta { background: linear-gradient(135deg, var(--crema), #fff); border: 3px solid var(--mostaza); border-radius: var(--radio); padding: 24px 18px; margin-bottom: 18px; }
+.tarjeta-logo { width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 10px; object-fit: cover; border: 3px solid var(--terracota); }
+.tarjeta h3 { color: var(--terracota); font-size: 1.3rem; }
+.tarjeta-sub { font-size: 0.85rem; color: var(--oliva); margin-bottom: 10px; }
+.tarjeta-lema { font-style: italic; font-size: 0.9rem; margin-bottom: 10px; }
+.tarjeta-wa { font-weight: 800; color: var(--wa); font-size: 1rem; }
+.tarjeta-comision { font-size: 0.9rem; margin-top: 6px; }
+.modal-botones { display: flex; flex-direction: column; gap: 10px; }
+
+/* FOOTER */
+.footer { background: var(--texto); color: #FDF6EC; text-align: center; padding: 32px 20px 90px; }
+.footer-logo { width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 12px; object-fit: cover; border: 2px solid var(--mostaza); }
+.footer a { color: var(--wa); font-weight: 700; }
+.footer-lema { font-style: italic; margin-top: 10px; color: var(--mostaza); }
+.footer-credito { font-size: 0.8rem; margin-top: 14px; opacity: 0.7; }
+
+/* WHATSAPP FLOTANTE */
+.wa-flotante { position: fixed; bottom: 20px; right: 20px; z-index: 150; width: 60px; height: 60px; border-radius: 50%; background: var(--wa); color: #fff; font-size: 1.8rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(37,211,102,0.5); transition: transform 0.2s; }
+.wa-flotante:hover { transform: scale(1.1); }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <img src="loguito.jpg" alt="Logo Yolanda Méndez" class="logo" />
+    <div class="header-text">
+      <h1>Yolanda Méndez</h1>
+      <p>Vende por Ti · La Cumaca, Valencia</p>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#inicio">Inicio</a>
+    <a href="#como-funciona">¿Cómo funciona?</a>
+    <a href="#articulos">Artículos</a>
+    <a href="#proposito">Propósito noble</a>
+    <a href="#contacto">Contacto</a>
+    <a href="https://wa.me/584244259543?text=Hola%20Yolanda%2C%20quiero%20vender%20un%20art%C3%ADculo" class="nav-wa" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</header>
+
+<section class="portada" id="inicio">
+  <img src="portada.jpg" alt="Yolanda Méndez con gorra MARKPLACE" class="portada-img" />
+  <div class="portada-overlay">
+    <h2>Vende tus artículos sin regatear.<br>Yo me encargo.</h2>
+    <p>Yolanda Méndez, adulta mayor de 66 años, te ayuda a vender lo que ya no usas. Solo pagas <strong>10% de comisión</strong> cuando se venda.</p>
+    <a href="https://wa.me/584244259543?text=Hola%20Yolanda%2C%20quiero%20vender%20un%20art%C3%ADculo" class="btn-wa" target="_blank" rel="noopener">Escríbeme por WhatsApp: 0424-425-9543</a>
+    <span class="badge">💛 Apoyas el comedor social de los mayores de La Cumaca</span>
+  </div>
+</section>
+
+<section class="como-funciona" id="como-funciona">
+  <h2>¿Cómo funciona?</h2>
+  <div class="pasos">
+    <div class="paso"><div class="paso-icono">📸</div><h3>1. Tú me dices qué vender</h3><p>Me envías la foto y el precio que quieras. Sin complicaciones.</p></div>
+    <div class="paso"><div class="paso-icono">📢</div><h3>2. Yo lo publico y promociono</h3><p>Lo muestro a mi comunidad. Tú no lidias con el regateo.</p></div>
+    <div class="paso"><div class="paso-icono">💵</div><h3>3. Solo pagas el 10%</h3><p>Cuando se venda, solo pagas el 10% de comisión. El resto es tuyo.</p></div>
+  </div>
+</section>
+
+<section class="galeria" id="articulos">
+  <h2>Artículos disponibles</h2>
+  <div class="carrusel-contenedor">
+    <div class="carrusel" id="carrusel">
+      <img src="1.jpg" alt="Artículo 1" />
+      <img src="2.jpg" alt="Artículo 2" />
+      <img src="3.jpg" alt="Artículo 3" />
+      <img src="4.jpg" alt="Artículo 4" />
+      <img src="5.jpg" alt="Artículo 5" />
+      <img src="6.jpg" alt="Artículo 6" />
+    </div>
+    <button class="carrusel-btn prev" id="prev" aria-label="Anterior">❮</button>
+    <button class="carrusel-btn next" id="next" aria-label="Siguiente">❯</button>
+  </div>
+  <div class="indicadores" id="indicadores"></div>
+  <p class="nota-carrusel">¿Te interesa alguno? <a href="https://wa.me/584244259543?text=Hola%20Yolanda%2C%20me%20interesa%20un%20art%C3%ADculo" target="_blank" rel="noopener">Pregunta por WhatsApp</a></p>
+</section>
+
+<section class="proposito" id="proposito">
+  <h2>Vender con dignidad, apoyar con el corazón</h2>
+  <p>Al elegirnos, apoyas el <strong>comedor social de los mayores de La Cumaca</strong>. Cada venta es un granito de arena para nuestros abuelos.</p>
+  <div class="corazon">💛</div>
+</section>
+
+<section class="frase">
+  <blockquote>"Yo sé lo que es querer vender algo y que nadie te compre por miedo al regateo. Por eso lo hago yo por ti, con cariño."</blockquote>
+  <p class="firma">— Yolanda Méndez, 66 años, La Cumaca</p>
+</section>
+
+<section class="tarjeta-seccion" id="contacto">
+  <h2>Comparte la tarjeta de Yolanda</h2>
+  <p>Ayúdanos a llegar a más personas. Comparte su tarjeta con quien necesite vender algo.</p>
+  <button class="btn-compartir" id="abrirTarjeta">📇 Ver y compartir tarjeta</button>
+</section>
+
+<div class="modal" id="modalTarjeta">
+  <div class="modal-contenido">
+    <button class="modal-cerrar" id="cerrarTarjeta" aria-label="Cerrar">✕</button>
+    <div class="tarjeta" id="tarjeta">
+      <img src="loguito.jpg" alt="Logo" class="tarjeta-logo" />
+      <h3>Yolanda Méndez</h3>
+      <p class="tarjeta-sub">Vende por Ti · La Cumaca, Valencia</p>
+      <p class="tarjeta-lema">"Vender con dignidad, apoyar con el corazón."</p>
+      <p class="tarjeta-wa">📲 WhatsApp: 0424-425-9543</p>
+      <p class="tarjeta-comision">Solo pagas <strong>10%</strong> cuando se venda</p>
+    </div>
+    <div class="modal-botones">
+      <button class="btn-compartir" id="compartirTarjeta">🔗 Compartir tarjeta</button>
+      <a href="https://wa.me/584244259543?text=Hola%20Yolanda%2C%20quiero%20vender%20un%20art%C3%ADculo" class="btn-wa" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <img src="loguito.jpg" alt="Logo" class="footer-logo" />
+  <p><strong>Yolanda Méndez – Vende por Ti</strong></p>
+  <p>📲 WhatsApp: <a href="https://wa.me/584244259543" target="_blank" rel="noopener">0424-425-9543</a></p>
+  <p>📍 La Cumaca, Valencia, Venezuela</p>
+  <p class="footer-lema">"Vender con dignidad, apoyar con el corazón."</p>
+  <p class="footer-credito">Hecho con cariño para Yolanda Méndez 💛</p>
+</footer>
+
+<a href="https://wa.me/584244259543?text=Hola%20Yolanda%2C%20quiero%20vender%20un%20art%C3%ADculo" class="wa-flotante" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
 const hamburger = document.getElementById('hamburger');
 const nav = document.getElementById('nav');
-
 hamburger.addEventListener('click', () => {
   hamburger.classList.toggle('open');
   nav.classList.toggle('open');
 });
-
-// Cerrar menú al hacer clic en un enlace
 nav.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
     hamburger.classList.remove('open');
@@ -15,14 +244,12 @@ nav.querySelectorAll('a').forEach(link => {
   });
 });
 
-// ===== CARRUSEL AUTOMÁTICO =====
 const carrusel = document.getElementById('carrusel');
 const slides = carrusel.querySelectorAll('img');
 const total = slides.length;
 let indice = 0;
 let autoplay;
 
-// Crear indicadores
 const indicadores = document.getElementById('indicadores');
 slides.forEach((_, i) => {
   const btn = document.createElement('button');
@@ -36,43 +263,32 @@ function actualizar() {
     b.classList.toggle('activo', i === indice);
   });
 }
-
 function irA(i) {
   indice = (i + total) % total;
   actualizar();
   reiniciarAutoplay();
 }
-
 function siguiente() { irA(indice + 1); }
 function anterior() { irA(indice - 1); }
 
 document.getElementById('next').addEventListener('click', siguiente);
 document.getElementById('prev').addEventListener('click', anterior);
 
-function iniciarAutoplay() {
-  autoplay = setInterval(siguiente, 4000); // cada 4 segundos
-}
-function reiniciarAutoplay() {
-  clearInterval(autoplay);
-  iniciarAutoplay();
-}
+function iniciarAutoplay() { autoplay = setInterval(siguiente, 4000); }
+function reiniciarAutoplay() { clearInterval(autoplay); iniciarAutoplay(); }
 
 actualizar();
 iniciarAutoplay();
 
-// Pausar al pasar el mouse
 carrusel.addEventListener('mouseenter', () => clearInterval(autoplay));
 carrusel.addEventListener('mouseleave', iniciarAutoplay);
 
-// ===== SWIPE TÁCTIL =====
 let touchInicio = 0;
 let touchFin = 0;
-
 carrusel.addEventListener('touchstart', e => {
   touchInicio = e.changedTouches[0].screenX;
   clearInterval(autoplay);
 }, { passive: true });
-
 carrusel.addEventListener('touchend', e => {
   touchFin = e.changedTouches[0].screenX;
   if (touchFin < touchInicio - 50) siguiente();
@@ -80,18 +296,15 @@ carrusel.addEventListener('touchend', e => {
   iniciarAutoplay();
 }, { passive: true });
 
-// ===== MODAL TARJETA =====
 const modal = document.getElementById('modalTarjeta');
 const abrirBtn = document.getElementById('abrirTarjeta');
 const cerrarBtn = document.getElementById('cerrarTarjeta');
-
 abrirBtn.addEventListener('click', () => modal.classList.add('open'));
 cerrarBtn.addEventListener('click', () => modal.classList.remove('open'));
 modal.addEventListener('click', e => {
   if (e.target === modal) modal.classList.remove('open');
 });
 
-// ===== COMPARTIR TARJETA =====
 const compartirBtn = document.getElementById('compartirTarjeta');
 compartirBtn.addEventListener('click', async () => {
   const datos = {
@@ -100,9 +313,8 @@ compartirBtn.addEventListener('click', async () => {
     url: window.location.href
   };
   if (navigator.share) {
-    try { await navigator.share(datos); } catch (e) { /* usuario canceló */ }
+    try { await navigator.share(datos); } catch (e) {}
   } else {
-    // Fallback: copiar al portapapeles
     try {
       await navigator.clipboard.writeText(`${datos.text}\n${datos.url}`);
       alert('¡Tarjeta copiada! Ya puedes pegarla en WhatsApp o Facebook.');
@@ -111,3 +323,7 @@ compartirBtn.addEventListener('click', async () => {
     }
   }
 });
+</script>
+
+</body>
+</html>
