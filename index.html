@@ -1,0 +1,113 @@
+// ===== MENÚ HAMBURGUESA =====
+const hamburger = document.getElementById('hamburger');
+const nav = document.getElementById('nav');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  nav.classList.toggle('open');
+});
+
+// Cerrar menú al hacer clic en un enlace
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    nav.classList.remove('open');
+  });
+});
+
+// ===== CARRUSEL AUTOMÁTICO =====
+const carrusel = document.getElementById('carrusel');
+const slides = carrusel.querySelectorAll('img');
+const total = slides.length;
+let indice = 0;
+let autoplay;
+
+// Crear indicadores
+const indicadores = document.getElementById('indicadores');
+slides.forEach((_, i) => {
+  const btn = document.createElement('button');
+  btn.addEventListener('click', () => irA(i));
+  indicadores.appendChild(btn);
+});
+
+function actualizar() {
+  carrusel.style.transform = `translateX(-${indice * 100}%)`;
+  indicadores.querySelectorAll('button').forEach((b, i) => {
+    b.classList.toggle('activo', i === indice);
+  });
+}
+
+function irA(i) {
+  indice = (i + total) % total;
+  actualizar();
+  reiniciarAutoplay();
+}
+
+function siguiente() { irA(indice + 1); }
+function anterior() { irA(indice - 1); }
+
+document.getElementById('next').addEventListener('click', siguiente);
+document.getElementById('prev').addEventListener('click', anterior);
+
+function iniciarAutoplay() {
+  autoplay = setInterval(siguiente, 4000); // cada 4 segundos
+}
+function reiniciarAutoplay() {
+  clearInterval(autoplay);
+  iniciarAutoplay();
+}
+
+actualizar();
+iniciarAutoplay();
+
+// Pausar al pasar el mouse
+carrusel.addEventListener('mouseenter', () => clearInterval(autoplay));
+carrusel.addEventListener('mouseleave', iniciarAutoplay);
+
+// ===== SWIPE TÁCTIL =====
+let touchInicio = 0;
+let touchFin = 0;
+
+carrusel.addEventListener('touchstart', e => {
+  touchInicio = e.changedTouches[0].screenX;
+  clearInterval(autoplay);
+}, { passive: true });
+
+carrusel.addEventListener('touchend', e => {
+  touchFin = e.changedTouches[0].screenX;
+  if (touchFin < touchInicio - 50) siguiente();
+  else if (touchFin > touchInicio + 50) anterior();
+  iniciarAutoplay();
+}, { passive: true });
+
+// ===== MODAL TARJETA =====
+const modal = document.getElementById('modalTarjeta');
+const abrirBtn = document.getElementById('abrirTarjeta');
+const cerrarBtn = document.getElementById('cerrarTarjeta');
+
+abrirBtn.addEventListener('click', () => modal.classList.add('open'));
+cerrarBtn.addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.classList.remove('open');
+});
+
+// ===== COMPARTIR TARJETA =====
+const compartirBtn = document.getElementById('compartirTarjeta');
+compartirBtn.addEventListener('click', async () => {
+  const datos = {
+    title: 'Yolanda Méndez – Vende por Ti',
+    text: 'Yolanda Méndez, adulta mayor de 66 años en La Cumaca, te ayuda a vender tus artículos sin regateo. Solo pagas 10% cuando se venda. Apoyas el comedor social de los mayores. WhatsApp: 0424-425-9543',
+    url: window.location.href
+  };
+  if (navigator.share) {
+    try { await navigator.share(datos); } catch (e) { /* usuario canceló */ }
+  } else {
+    // Fallback: copiar al portapapeles
+    try {
+      await navigator.clipboard.writeText(`${datos.text}\n${datos.url}`);
+      alert('¡Tarjeta copiada! Ya puedes pegarla en WhatsApp o Facebook.');
+    } catch (e) {
+      alert('WhatsApp de Yolanda: 0424-425-9543');
+    }
+  }
+});
