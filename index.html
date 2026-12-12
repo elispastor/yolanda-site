@@ -177,28 +177,26 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
     display: flex;
     transition: transform 0.6s ease-in-out;
   }
+   .pista-historias {
+    display: flex;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); /* Transición más suave y elegante */
+  }
   .pista-historias img {
     width: 100%;
     flex-shrink: 0;
     height: auto;
     max-height: 400px;
-    object-fit: contain; /* Para que se vea completa, como un álbum */
+    object-fit: contain;
     border-radius: 10px;
+    /* Efecto de libro */
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    opacity: 0.7; 
+    transform: scale(0.95) rotate(-1deg); /* La hoja se ve un poco de lado */
   }
-  .btn-historias {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: var(--terracota);
-    color: white;
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1.2rem;
-    z-index: 10;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  .pista-historias img.activa {
+    opacity: 1;
+    transform: scale(1) rotate(0deg); /* La hoja actual se ve recta y brillante */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* Sombra de hoja */
   }
   .btn-historias:hover { background: #b45f3d; }
   .prev-h { left: 15px; }
@@ -225,19 +223,18 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
     const totalSlides = pista.querySelectorAll('img').length;
     let indiceActual = 0;
     let autoplayHistorias;
-
     function moverCarrusel() {
       pista.style.transform = `translateX(-${indiceActual * 100}%)`;
-    }
-
-    function siguienteHistoria() {
-      indiceActual = (indiceActual + 1) % totalSlides;
-      moverCarrusel();
-    }
-
-    function anteriorHistoria() {
-      indiceActual = (indiceActual - 1 + totalSlides) % totalSlides;
-      moverCarrusel();
+      
+      // Efecto de página de libro
+      const imagenes = pista.querySelectorAll('img');
+      imagenes.forEach((img, i) => {
+        if (i === indiceActual) {
+          img.classList.add('activa'); // La que se ve bien
+        } else {
+          img.classList.remove('activa'); // Las demás se ven opacas y de lado
+        }
+      });
     }
 
     // Función para iniciar el autoplay
