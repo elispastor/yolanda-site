@@ -223,6 +223,7 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
     const totalSlides = pista.querySelectorAll('img').length;
     let indiceActual = 0;
     let autoplayHistorias;
+
     function moverCarrusel() {
       pista.style.transform = `translateX(-${indiceActual * 100}%)`;
       
@@ -237,12 +238,20 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
       });
     }
 
-    // Función para iniciar el autoplay
-    function iniciarAutoplayHistorias() {
-      autoplayHistorias = setInterval(siguienteHistoria, 7000); // 7 segundos
+    function siguienteHistoria() {
+      indiceActual = (indiceActual + 1) % totalSlides;
+      moverCarrusel();
     }
 
-    // Función para reiniciar el tiempo si el usuario hace clic
+    function anteriorHistoria() {
+      indiceActual = (indiceActual - 1 + totalSlides) % totalSlides;
+      moverCarrusel();
+    }
+
+    function iniciarAutoplayHistorias() {
+      autoplayHistorias = setInterval(siguienteHistoria, 7000);
+    }
+
     function reiniciarAutoplayHistorias() {
       clearInterval(autoplayHistorias);
       iniciarAutoplayHistorias();
@@ -258,11 +267,12 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
       reiniciarAutoplayHistorias();
     });
 
-    // Pausar si el mouse entra al carrusel (para que no se mueva mientras lee)
     pista.addEventListener('mouseenter', () => clearInterval(autoplayHistorias));
     pista.addEventListener('mouseleave', iniciarAutoplayHistorias);
 
-    // Iniciar el carrusel automáticamente al cargar la página
+    // Activar la primera imagen al cargar
+    pista.querySelectorAll('img')[0].classList.add('activa');
+
     iniciarAutoplayHistorias();
   })();
 </script>
