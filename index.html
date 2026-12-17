@@ -290,7 +290,337 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
   <p>Al elegirnos, apoyas el <strong>comedor social de los mayores de La Cumaca</strong>. Cada venta es un granito de arena para nuestros abuelos.</p>
   <div class="corazon">💛</div>
 </section>
+<!-- ===== HISTORIETA DE YOLANDA ===== -->
+<style>
+  .carrusel-historieta {
+    background-color: var(--crema);
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .carrusel-historieta h2 {
+    color: var(--terracota);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  .carrusel-historieta .subtitulo {
+    color: var(--oliva);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+  }
+  .contenedor-historieta {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 4px solid var(--mostaza);
+    background: #fff;
+    box-shadow: var(--sombra);
+  }
+  .pista-historieta {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .pista-historieta img {
+    width: 100%;
+    flex-shrink: 0;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 10px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    opacity: 0.8;
+    transform: scale(0.97);
+  }
+  .pista-historieta img.activa {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+  .btn-historieta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(201, 111, 74, 0.5);
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    z-index: 10;
+    transition: 0.3s;
+  }
+  .btn-historieta:hover { background: var(--terracota); transform: translateY(-50%) scale(1.1); }
+  .prev-hist { left: 8px; }
+  .next-hist { right: 8px; }
+  .indicadores-historieta {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .indicadores-historieta span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(201,111,74,0.3);
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .indicadores-historieta span.activo {
+    background: var(--terracota);
+    transform: scale(1.3);
+  }
+</style>
 
+<section class="carrusel-historieta" id="historieta">
+  <h2>Así funciona el Markplace de Yolanda</h2>
+  <p class="subtitulo">Una historia real, contada en 5 viñetas</p>
+  <div class="contenedor-historieta">
+    <div class="pista-historieta" id="pista-historieta">
+      <img src="AA1.jpg" alt="Historia 1" />
+      <img src="AA2.jpg" alt="Historia 2" />
+      <img src="AA3.jpg" alt="Historia 3" />
+      <img src="AA4.jpg" alt="Historia 4" />
+      <img src="AA5.jpg" alt="Historia 5" />
+    </div>
+    <button class="btn-historieta prev-hist" id="prev-hist" aria-label="Anterior">❮</button>
+    <button class="btn-historieta next-hist" id="next-hist" aria-label="Siguiente">❯</button>
+  </div>
+  <div class="indicadores-historieta" id="indicadores-historieta"></div>
+</section>
+
+<script>
+  (function() {
+    const pista = document.getElementById('pista-historieta');
+    const total = pista.querySelectorAll('img').length;
+    let indice = 0;
+    let autoplay;
+
+    // Crear indicadores
+    const contIndicadores = document.getElementById('indicadores-historieta');
+    for (let i = 0; i < total; i++) {
+      const span = document.createElement('span');
+      span.addEventListener('click', () => irA(i));
+      contIndicadores.appendChild(span);
+    }
+
+    function actualizar() {
+      pista.style.transform = `translateX(-${indice * 100}%)`;
+      pista.querySelectorAll('img').forEach((img, i) => {
+        img.classList.toggle('activa', i === indice);
+      });
+      contIndicadores.querySelectorAll('span').forEach((s, i) => {
+        s.classList.toggle('activo', i === indice);
+      });
+    }
+
+    function irA(i) {
+      indice = (i + total) % total;
+      actualizar();
+      reiniciarAutoplay();
+    }
+
+    function siguiente() { irA(indice + 1); }
+    function anterior() { irA(indice - 1); }
+
+    document.getElementById('next-hist').addEventListener('click', () => {
+      siguiente();
+      reiniciarAutoplay();
+    });
+    document.getElementById('prev-hist').addEventListener('click', () => {
+      anterior();
+      reiniciarAutoplay();
+    });
+
+    function iniciarAutoplay() {
+      autoplay = setInterval(siguiente, 6000);
+    }
+    function reiniciarAutoplay() {
+      clearInterval(autoplay);
+      iniciarAutoplay();
+    }
+
+    actualizar();
+    iniciarAutoplay();
+
+    pista.addEventListener('mouseenter', () => clearInterval(autoplay));
+    pista.addEventListener('mouseleave', iniciarAutoplay);
+  })();
+</script>
+<!-- ===== FIN HISTORIETA ===== -->
+
+
+<!-- ===== BOLSA DE EMPLEO (EXTRAÍDA DE LA GUÍA DIGITAL) ===== -->
+<style>
+  .bolsa-empleo {
+    background: #fff;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .bolsa-empleo h2 {
+    color: var(--terracota);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  .bolsa-empleo .subtitulo {
+    color: var(--oliva);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+  }
+  .bolsa-empleo .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  .bolsa-empleo .enlaces a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--terracota);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s;
+  }
+  .bolsa-empleo .enlaces a:hover {
+    transform: translateY(-3px);
+  }
+  .bolsa-empleo .enlaces a:nth-child(2) { background: #3b82f6; }
+  .bolsa-empleo .enlaces a:nth-child(3) { background: #0a66c2; }
+  .bolsa-empleo .enlaces a:nth-child(4) { background: #f59e0b; }
+
+  .asistente-empleo {
+    background: var(--crema);
+    border: 2px solid var(--mostaza);
+    border-radius: var(--radio);
+    padding: 24px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+    box-shadow: var(--sombra);
+  }
+  .asistente-empleo h3 {
+    color: var(--terracota);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .asistente-empleo #chatMensajes {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(201,111,74,0.2);
+  }
+  .asistente-empleo #chatMensajes div {
+    margin-bottom: 8px;
+  }
+  .asistente-empleo #preguntaOpciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .asistente-empleo #preguntaOpciones button {
+    background: var(--mostaza);
+    color: var(--texto);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: 0.2s;
+  }
+  .asistente-empleo #preguntaOpciones button:hover {
+    background: var(--terracota);
+    color: #fff;
+  }
+</style>
+
+<section class="bolsa-empleo" id="empleo">
+  <h2>💼 Bolsa de Empleo</h2>
+  <p class="subtitulo">Encuentra trabajo en los principales portales y postúlate a ofertas locales.</p>
+
+  <div class="enlaces">
+    <a href="https://www.computrabajo.com.co/trabajo-en-valencia" target="_blank" rel="noopener">🔍 Computrabajo</a>
+    <a href="https://ve.indeed.com/jobs?l=Valencia" target="_blank" rel="noopener">🔎 Indeed</a>
+    <a href="https://www.linkedin.com/jobs/search/?location=Valencia%2C%20Venezuela" target="_blank" rel="noopener">💼 LinkedIn</a>
+    <a href="https://www.empleos.com.ve/" target="_blank" rel="noopener">📋 Empleos.com.ve</a>
+  </div>
+
+  <div class="asistente-empleo">
+    <h3>🤖 Asistente de Empleo</h3>
+    <div id="chatMensajes">
+      <div>👋 ¡Hola! Soy tu asistente. Te ayudaré a encontrar empleo en Valencia.</div>
+    </div>
+    <div id="chatPregunta">
+      <p style="color: var(--terracota); font-weight: 700; margin-bottom: 8px;" id="preguntaTexto">¿Qué tipo de empleo buscas?</p>
+      <div id="preguntaOpciones">
+        <button onclick="respuestaChat('tiempo_completo')">⏱️ Tiempo completo</button>
+        <button onclick="respuestaChat('medio_tiempo')">🕒 Medio tiempo</button>
+        <button onclick="respuestaChat('temporal')">📅 Temporal</button>
+        <button onclick="respuestaChat('indistinto')">🔧 Indistinto</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function respuestaChat(tipo) {
+    const mensajes = document.getElementById('chatMensajes');
+    const preguntaTexto = document.getElementById('preguntaTexto');
+    const opciones = document.getElementById('preguntaOpciones');
+
+    // Agregar mensaje del usuario
+    const msgUsuario = document.createElement('div');
+    msgUsuario.style.color = '#C96F4A';
+    msgUsuario.style.fontWeight = '700';
+    msgUsuario.textContent = `Tú: ${tipo.replace('_', ' ')}`;
+    mensajes.appendChild(msgUsuario);
+
+    // Respuesta del asistente
+    const msgAsistente = document.createElement('div');
+    msgAsistente.textContent = `🤖 Perfecto. Te recomiendo revisar las ofertas de ${tipo.replace('_', ' ')} en los enlaces de arriba. ¡Mucha suerte!`;
+    mensajes.appendChild(msgAsistente);
+
+    // Hacer scroll al final
+    mensajes.scrollTop = mensajes.scrollHeight;
+
+    // Ocultar opciones y mostrar botón de reinicio
+    opciones.innerHTML = `<button onclick="reiniciarChat()">🔄 Volver a empezar</button>`;
+    preguntaTexto.textContent = '¿Quieres buscar otro tipo de empleo?';
+  }
+
+  function reiniciarChat() {
+    const mensajes = document.getElementById('chatMensajes');
+    const preguntaTexto = document.getElementById('preguntaTexto');
+    const opciones = document.getElementById('preguntaOpciones');
+
+    mensajes.innerHTML = '<div>👋 ¡Hola! Soy tu asistente. Te ayudaré a encontrar empleo en Valencia.</div>';
+    preguntaTexto.textContent = '¿Qué tipo de empleo buscas?';
+    opciones.innerHTML = `
+      <button onclick="respuestaChat('tiempo_completo')">⏱️ Tiempo completo</button>
+      <button onclick="respuestaChat('medio_tiempo')">🕒 Medio tiempo</button>
+      <button onclick="respuestaChat('temporal')">📅 Temporal</button>
+      <button onclick="respuestaChat('indistinto')">🔧 Indistinto</button>
+    `;
+  }
+</script>
+<!-- ===== FIN BOLSA DE EMPLEO ===== -->
 <section class="frase">
   <blockquote>"Yo sé lo que es querer vender algo y que nadie te compre por miedo al regateo. Por eso lo hago yo por ti, con cariño."</blockquote>
   <p class="firma">— Yolanda Méndez, 66 años, La Cumaca</p>
