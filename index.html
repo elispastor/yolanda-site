@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Yolanda Méndez – Vende por Ti</title>
-<meta name="description" content="Yolanda Méndez, adulta mayor de 66 años en La Cumaca, Valencia, te ayuda a vender tus artículos sin regateo. Solo pagas 10% cuando se venda. Apoyas el comedor social de los mayores." />
+<meta name="description" content="Yolanda Méndez, adulta mayor de 66 años en La Cumaca, San Diego, Carabobo, te ayuda a vender tus artículos sin regateo. Solo pagas 10% cuando se venda. Apoyas el comedor social de los mayores." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -134,6 +134,41 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
 .btn-historias:hover { background: var(--terracota); transform: translateY(-50%) scale(1.1); }
 .prev-h { left: 5px; }
 .next-h { right: 5px; }
+
+/* ===== ESTILOS HISTORIETA ===== */
+.carrusel-historieta { background-color: var(--crema); padding: 40px 20px; text-align: center; }
+.carrusel-historieta h2 { color: var(--terracota); font-size: 1.5rem; margin-bottom: 10px; }
+.carrusel-historieta .subtitulo { color: var(--oliva); font-size: 0.95rem; margin-bottom: 25px; }
+.contenedor-historieta { position: relative; max-width: 600px; margin: 0 auto; overflow: hidden; border-radius: 20px; border: 4px solid var(--mostaza); background: #fff; box-shadow: var(--sombra); }
+.pista-historieta { display: flex; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.pista-historieta img { width: 100%; flex-shrink: 0; height: auto; max-height: 500px; object-fit: contain; border-radius: 10px; transition: opacity 0.5s ease, transform 0.5s ease; opacity: 0.8; transform: scale(0.97); }
+.pista-historieta img.activa { opacity: 1; transform: scale(1); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+.btn-historieta { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(201, 111, 74, 0.5); color: white; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; z-index: 10; transition: 0.3s; }
+.btn-historieta:hover { background: var(--terracota); transform: translateY(-50%) scale(1.1); }
+.prev-hist { left: 8px; }
+.next-hist { right: 8px; }
+.indicadores-historieta { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.indicadores-historieta span { width: 10px; height: 10px; border-radius: 50%; background: rgba(201,111,74,0.3); cursor: pointer; transition: 0.3s; }
+.indicadores-historieta span.activo { background: var(--terracota); transform: scale(1.3); }
+
+/* ===== ESTILOS BOLSA DE EMPLEO ===== */
+.bolsa-empleo { background: #fff; padding: 40px 20px; text-align: center; }
+.bolsa-empleo h2 { color: var(--terracota); font-size: 1.5rem; margin-bottom: 10px; }
+.bolsa-empleo .subtitulo { color: var(--oliva); font-size: 0.95rem; margin-bottom: 25px; }
+.bolsa-empleo .enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px; }
+.bolsa-empleo .enlaces a { display: inline-flex; align-items: center; gap: 8px; background: var(--terracota); color: #fff; padding: 12px 20px; border-radius: 30px; font-weight: 700; font-size: 0.9rem; text-decoration: none; box-shadow: var(--sombra); transition: transform 0.2s; }
+.bolsa-empleo .enlaces a:hover { transform: translateY(-3px); }
+.bolsa-empleo .enlaces a:nth-child(2) { background: #3b82f6; }
+.bolsa-empleo .enlaces a:nth-child(3) { background: #0a66c2; }
+.bolsa-empleo .enlaces a:nth-child(4) { background: #f59e0b; }
+
+.asistente-empleo { background: var(--crema); border: 2px solid var(--mostaza); border-radius: var(--radio); padding: 24px; max-width: 700px; margin: 0 auto; text-align: left; box-shadow: var(--sombra); }
+.asistente-empleo h3 { color: var(--terracota); font-size: 1.2rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.asistente-empleo #chatMensajes { background: #fff; border-radius: 12px; padding: 12px; max-height: 200px; overflow-y: auto; margin-bottom: 12px; font-size: 0.9rem; border: 1px solid rgba(201,111,74,0.2); }
+.asistente-empleo #chatMensajes div { margin-bottom: 8px; }
+.asistente-empleo #preguntaOpciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.asistente-empleo #preguntaOpciones button { background: var(--mostaza); color: var(--texto); border: none; padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.85rem; transition: 0.2s; }
+.asistente-empleo #preguntaOpciones button:hover { background: var(--terracota); color: #fff; }
 </style>
 </head>
 <body>
@@ -143,7 +178,7 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
     <img src="loguito.jpg" alt="Logo Yolanda Méndez" class="logo" />
     <div class="header-text">
       <h1>Yolanda Méndez</h1>
-      <p>Vende por Ti · La Cumaca, Valencia</p>
+      <p>Vende por Ti · La Cumaca, San Diego, Carabobo</p>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Abrir menú">
       <span></span><span></span><span></span>
@@ -154,6 +189,7 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
     <a href="#como-funciona">¿Cómo funciona?</a>
     <a href="#articulos">Artículos</a>
     <a href="#proposito">Propósito noble</a>
+    <a href="#empleo">Empleo</a>
     <a href="#contacto">Contacto</a>
     <a href="https://wa.me/584244259543?text=Hola%20Yolanda%2C%20quiero%20vender%20un%20art%C3%ADculo" class="nav-wa" target="_blank" rel="noopener">WhatsApp</a>
   </nav>
@@ -162,14 +198,15 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
 <section class="portada" id="inicio">
   <img src="portada.jpg" alt="Yolanda Méndez con gorra MARKPLACE" class="portada-img" />
 </section>
-  <!-- ===== VIDEO DE YOLANDA ===== -->
+
+<!-- ===== VIDEO DE YOLANDA ===== -->
 <section class="video-presentacion" style="text-align:center; padding: 40px 20px; background: #fff;">
   <h2 style="color: var(--terracota); font-size: 1.5rem; margin-bottom: 20px;">Conoce a Yolanda</h2>
   <div style="max-width: 800px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
     <div style="position: relative; padding-bottom: 177.78%; height: 0; overflow: hidden;">
       <iframe 
         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-        src="https://www.youtube.com/embed/-xdFQ6vFoj4"
+        src="https://www.youtube.com/embed/-xdFQ6vFoj4" 
         title="Yolanda Méndez – Vende por Ti" 
         frameborder="0" 
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
@@ -197,7 +234,6 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
 </section>
 
 <script>
-  // Lógica para el nuevo carrusel (independiente del otro)
   (function() {
     const pista = document.getElementById('pista-historias');
     const totalSlides = pista.querySelectorAll('img').length;
@@ -206,15 +242,10 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
 
     function moverCarrusel() {
       pista.style.transform = `translateX(-${indiceActual * 100}%)`;
-      
-      // Efecto de página de libro
       const imagenes = pista.querySelectorAll('img');
       imagenes.forEach((img, i) => {
-        if (i === indiceActual) {
-          img.classList.add('activa');
-        } else {
-          img.classList.remove('activa');
-        }
+        if (i === indiceActual) img.classList.add('activa');
+        else img.classList.remove('activa');
       });
     }
 
@@ -250,9 +281,7 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
     pista.addEventListener('mouseenter', () => clearInterval(autoplayHistorias));
     pista.addEventListener('mouseleave', iniciarAutoplayHistorias);
 
-    // Activar la primera imagen al cargar
     pista.querySelectorAll('img')[0].classList.add('activa');
-
     iniciarAutoplayHistorias();
   })();
 </script>
@@ -290,91 +319,8 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
   <p>Al elegirnos, apoyas el <strong>comedor social de los mayores de La Cumaca</strong>. Cada venta es un granito de arena para nuestros abuelos.</p>
   <div class="corazon">💛</div>
 </section>
-<!-- ===== HISTORIETA DE YOLANDA ===== -->
-<style>
-  .carrusel-historieta {
-    background-color: var(--crema);
-    padding: 40px 20px;
-    text-align: center;
-  }
-  .carrusel-historieta h2 {
-    color: var(--terracota);
-    font-size: 1.5rem;
-    margin-bottom: 10px;
-  }
-  .carrusel-historieta .subtitulo {
-    color: var(--oliva);
-    font-size: 0.95rem;
-    margin-bottom: 25px;
-  }
-  .contenedor-historieta {
-    position: relative;
-    max-width: 600px;
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 20px;
-    border: 4px solid var(--mostaza);
-    background: #fff;
-    box-shadow: var(--sombra);
-  }
-  .pista-historieta {
-    display: flex;
-    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .pista-historieta img {
-    width: 100%;
-    flex-shrink: 0;
-    height: auto;
-    max-height: 500px;
-    object-fit: contain;
-    border-radius: 10px;
-    transition: opacity 0.5s ease, transform 0.5s ease;
-    opacity: 0.8;
-    transform: scale(0.97);
-  }
-  .pista-historieta img.activa {
-    opacity: 1;
-    transform: scale(1);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-  }
-  .btn-historieta {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(201, 111, 74, 0.5);
-    color: white;
-    border: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1.1rem;
-    z-index: 10;
-    transition: 0.3s;
-  }
-  .btn-historieta:hover { background: var(--terracota); transform: translateY(-50%) scale(1.1); }
-  .prev-hist { left: 8px; }
-  .next-hist { right: 8px; }
-  .indicadores-historieta {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 16px;
-  }
-  .indicadores-historieta span {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(201,111,74,0.3);
-    cursor: pointer;
-    transition: 0.3s;
-  }
-  .indicadores-historieta span.activo {
-    background: var(--terracota);
-    transform: scale(1.3);
-  }
-</style>
 
+<!-- ===== HISTORIETA DE YOLANDA ===== -->
 <section class="carrusel-historieta" id="historieta">
   <h2>Así funciona el Markplace de Yolanda</h2>
   <p class="subtitulo">Una historia real, contada en 5 viñetas</p>
@@ -399,7 +345,6 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
     let indice = 0;
     let autoplay;
 
-    // Crear indicadores
     const contIndicadores = document.getElementById('indicadores-historieta');
     for (let i = 0; i < total; i++) {
       const span = document.createElement('span');
@@ -452,105 +397,7 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
 </script>
 <!-- ===== FIN HISTORIETA ===== -->
 
-
-<!-- ===== BOLSA DE EMPLEO (EXTRAÍDA DE LA GUÍA DIGITAL) ===== -->
-<style>
-  .bolsa-empleo {
-    background: #fff;
-    padding: 40px 20px;
-    text-align: center;
-  }
-  .bolsa-empleo h2 {
-    color: var(--terracota);
-    font-size: 1.5rem;
-    margin-bottom: 10px;
-  }
-  .bolsa-empleo .subtitulo {
-    color: var(--oliva);
-    font-size: 0.95rem;
-    margin-bottom: 25px;
-  }
-  .bolsa-empleo .enlaces {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 30px;
-  }
-  .bolsa-empleo .enlaces a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--terracota);
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 30px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    text-decoration: none;
-    box-shadow: var(--sombra);
-    transition: transform 0.2s;
-  }
-  .bolsa-empleo .enlaces a:hover {
-    transform: translateY(-3px);
-  }
-  .bolsa-empleo .enlaces a:nth-child(2) { background: #3b82f6; }
-  .bolsa-empleo .enlaces a:nth-child(3) { background: #0a66c2; }
-  .bolsa-empleo .enlaces a:nth-child(4) { background: #f59e0b; }
-
-  .asistente-empleo {
-    background: var(--crema);
-    border: 2px solid var(--mostaza);
-    border-radius: var(--radio);
-    padding: 24px;
-    max-width: 700px;
-    margin: 0 auto;
-    text-align: left;
-    box-shadow: var(--sombra);
-  }
-  .asistente-empleo h3 {
-    color: var(--terracota);
-    font-size: 1.2rem;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .asistente-empleo #chatMensajes {
-    background: #fff;
-    border-radius: 12px;
-    padding: 12px;
-    max-height: 200px;
-    overflow-y: auto;
-    margin-bottom: 12px;
-    font-size: 0.9rem;
-    border: 1px solid rgba(201,111,74,0.2);
-  }
-  .asistente-empleo #chatMensajes div {
-    margin-bottom: 8px;
-  }
-  .asistente-empleo #preguntaOpciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .asistente-empleo #preguntaOpciones button {
-    background: var(--mostaza);
-    color: var(--texto);
-    border: none;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 0.85rem;
-    transition: 0.2s;
-  }
-  .asistente-empleo #preguntaOpciones button:hover {
-    background: var(--terracota);
-    color: #fff;
-  }
-</style>
-
+<!-- ===== BOLSA DE EMPLEO ===== -->
 <section class="bolsa-empleo" id="empleo">
   <h2>💼 Bolsa de Empleo</h2>
   <p class="subtitulo">Encuentra trabajo en los principales portales y postúlate a ofertas locales.</p>
@@ -565,7 +412,7 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
   <div class="asistente-empleo">
     <h3>🤖 Asistente de Empleo</h3>
     <div id="chatMensajes">
-      <div>👋 ¡Hola! Soy tu asistente. Te ayudaré a encontrar empleo en Valencia.</div>
+      <div>👋 ¡Hola! Soy tu asistente. Te ayudaré a encontrar empleo en San Diego y sus alrededores.</div>
     </div>
     <div id="chatPregunta">
       <p style="color: var(--terracota); font-weight: 700; margin-bottom: 8px;" id="preguntaTexto">¿Qué tipo de empleo buscas?</p>
@@ -585,22 +432,18 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
     const preguntaTexto = document.getElementById('preguntaTexto');
     const opciones = document.getElementById('preguntaOpciones');
 
-    // Agregar mensaje del usuario
     const msgUsuario = document.createElement('div');
     msgUsuario.style.color = '#C96F4A';
     msgUsuario.style.fontWeight = '700';
     msgUsuario.textContent = `Tú: ${tipo.replace('_', ' ')}`;
     mensajes.appendChild(msgUsuario);
 
-    // Respuesta del asistente
     const msgAsistente = document.createElement('div');
     msgAsistente.textContent = `🤖 Perfecto. Te recomiendo revisar las ofertas de ${tipo.replace('_', ' ')} en los enlaces de arriba. ¡Mucha suerte!`;
     mensajes.appendChild(msgAsistente);
 
-    // Hacer scroll al final
     mensajes.scrollTop = mensajes.scrollHeight;
 
-    // Ocultar opciones y mostrar botón de reinicio
     opciones.innerHTML = `<button onclick="reiniciarChat()">🔄 Volver a empezar</button>`;
     preguntaTexto.textContent = '¿Quieres buscar otro tipo de empleo?';
   }
@@ -610,7 +453,7 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
     const preguntaTexto = document.getElementById('preguntaTexto');
     const opciones = document.getElementById('preguntaOpciones');
 
-    mensajes.innerHTML = '<div>👋 ¡Hola! Soy tu asistente. Te ayudaré a encontrar empleo en Valencia.</div>';
+    mensajes.innerHTML = '<div>👋 ¡Hola! Soy tu asistente. Te ayudaré a encontrar empleo en San Diego y sus alrededores.</div>';
     preguntaTexto.textContent = '¿Qué tipo de empleo buscas?';
     opciones.innerHTML = `
       <button onclick="respuestaChat('tiempo_completo')">⏱️ Tiempo completo</button>
@@ -621,6 +464,7 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
   }
 </script>
 <!-- ===== FIN BOLSA DE EMPLEO ===== -->
+
 <section class="frase">
   <blockquote>"Yo sé lo que es querer vender algo y que nadie te compre por miedo al regateo. Por eso lo hago yo por ti, con cariño."</blockquote>
   <p class="firma">— Yolanda Méndez, 66 años, La Cumaca</p>
@@ -638,7 +482,7 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
     <div class="tarjeta" id="tarjeta">
       <img src="loguito.jpg" alt="Logo" class="tarjeta-logo" />
       <h3>Yolanda Méndez</h3>
-      <p class="tarjeta-sub">Vende por Ti · La Cumaca, Valencia</p>
+      <p class="tarjeta-sub">Vende por Ti · La Cumaca, San Diego, Carabobo</p>
       <p class="tarjeta-lema">"Vender con dignidad, apoyar con el corazón."</p>
       <p class="tarjeta-wa">📲 WhatsApp: 0424-425-9543</p>
       <p class="tarjeta-comision">Solo pagas <strong>10%</strong> cuando se venda</p>
@@ -654,7 +498,7 @@ section h2 { text-align: center; color: var(--terracota); font-size: 1.5rem; mar
   <img src="loguito.jpg" alt="Logo" class="footer-logo" />
   <p><strong>Yolanda Méndez – Vende por Ti</strong></p>
   <p>📲 WhatsApp: <a href="https://wa.me/584244259543" target="_blank" rel="noopener">0424-425-9543</a></p>
-  <p>📍 La Cumaca, Valencia, Venezuela</p>
+  <p>📍 La Cumaca, San Diego, Carabobo, Venezuela</p>
   <p class="footer-lema">"Vender con dignidad, apoyar con el corazón."</p>
   <p class="footer-credito">Hecho con cariño para Yolanda Méndez - © 2026 Todos los derechos reservados.💛</p>
 </footer>
@@ -740,7 +584,7 @@ const compartirBtn = document.getElementById('compartirTarjeta');
 compartirBtn.addEventListener('click', async () => {
   const datos = {
     title: 'Yolanda Méndez – Vende por Ti',
-    text: 'Yolanda Méndez, adulta mayor de 66 años en La Cumaca, te ayuda a vender tus artículos sin regateo. Solo pagas 10% cuando se venda. Apoyas el comedor social de los mayores. WhatsApp: 0424-425-9543',
+    text: 'Yolanda Méndez, adulta mayor de 66 años en La Cumaca, San Diego, te ayuda a vender tus artículos sin regateo. Solo pagas 10% cuando se venda. Apoyas el comedor social de los mayores. WhatsApp: 0424-425-9543',
     url: window.location.href
   };
   if (navigator.share) {
